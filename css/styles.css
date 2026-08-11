@@ -1,0 +1,257 @@
+/* =========================================================================
+   Big Light Hero — styles
+   Vanilla CSS3. No frameworks. Uses custom properties (design tokens)
+   per the project maintainability spec.
+   ========================================================================= */
+
+/* ---- Design tokens ---------------------------------------------------- */
+:root {
+  /* Light theme palette */
+  --hero-bg: #f5f7fa;                /* soft light gray */
+  --hero-bg-accent: #e7ecf3;         /* slightly deeper light tone */
+  --text-strong: #0f172a;            /* near-black for strong contrast */
+  --text-muted: #475569;             /* muted dark slate */
+  --accent: #4f46e5;                 /* indigo CTA accent */
+  --accent-hover: #4338ca;           /* hover state */
+  --accent-contrast: #ffffff;        /* text on accent button */
+
+  /* Layout & shape */
+  --hero-min-height: 90vh;           /* "big": 90% of viewport height */
+  --content-max-width: 720px;
+  --radius: 12px;
+  --radius-pill: 999px;
+
+  /* Light footer variant — softer than the hero for a clean, modern base */
+  --footer-bg: #f9fafb;              /* very light gray, lighter than hero */
+  --footer-text: #6b7280;            /* muted, lighter text for low emphasis */
+  --footer-text-strong: #475569;     /* slightly stronger for copyright */
+  --footer-border: #e5e7eb;          /* subtle top divider */
+  --footer-link: #4f46e5;            /* reuse accent for hover/focus */
+
+  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- Global reset (minimal, scoped to what the hero needs) ----------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  color: var(--text-strong);
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+.hero {
+  width: 100%;
+  min-height: var(--hero-min-height);    /* full-width, big */
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+
+  /* Light background with two soft radial highlights for subtle depth.
+     Kept light/airy; not a flat solid, but still firmly "light". */
+  background-color: var(--hero-bg);
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, rgba(79, 70, 229, 0.08), transparent 70%),
+    radial-gradient(55% 45% at 85% 90%, rgba(14, 165, 233, 0.08), transparent 70%),
+    linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg-accent) 100%);
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: var(--content-max-width);
+}
+
+/* Small eyebrow label above the headline */
+.hero__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Headline: fluid size with clamp() so it scales with the viewport */
+.hero__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+/* Subheading */
+.hero__subtitle {
+  margin: 0 auto 2rem;
+  max-width: 40rem;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- CTA button ------------------------------------------------------- */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.3);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--primary:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 3px;
+}
+
+/* ---- Inline feedback (populated by JS) ------------------------------- */
+.hero__feedback {
+  margin: 1.25rem 0 0;
+  min-height: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ---- Subtle entrance animation (respects reduced motion) ------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__inner > * {
+    animation: hero-rise 0.6s ease both;
+  }
+  .hero__title   { animation-delay: 0.05s; }
+  .hero__subtitle { animation-delay: 0.15s; }
+  .hero__actions  { animation-delay: 0.25s; }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive tweaks for small screens ----------------------------- */
+@media (max-width: 600px) {
+  .hero {
+    /* Slightly shorter on small phones so the CTA stays above the fold */
+    min-height: 85vh;
+    padding-top: clamp(2rem, 12vw, 4rem);
+    padding-bottom: clamp(2rem, 12vw, 4rem);
+  }
+
+  .hero__actions {
+    /* Full-width tap target on mobile */
+    width: 100%;
+  }
+
+  .btn--primary {
+    width: 100%;
+  }
+}
+
+/* =========================================================================
+   Footer (light variant)
+   Full-width, muted text, subtle top border. Mobile-first: centered stack;
+   on tablet+ it becomes a space-between row. Reuses hero design tokens for
+   a cohesive light aesthetic.
+   ========================================================================= */
+.site-footer {
+  width: 100%;
+  border-top: 1px solid var(--footer-border);
+  background-color: var(--footer-bg);
+  padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1.25rem, 5vw, 3rem);
+}
+
+.site-footer__inner {
+  width: 100%;
+  max-width: 960px;                /* slightly wider than hero copy for a footer bar */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.site-footer__nav {
+  /* Semantic landmark; no extra layout needed beyond the list it holds. */
+}
+
+.site-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+}
+
+.site-footer__links a {
+  color: var(--footer-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.125rem;       /* expand the tap target a touch */
+  transition: color 0.2s ease;
+}
+
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible {
+  color: var(--footer-link);
+  text-decoration: underline;
+}
+
+.site-footer__links a:focus-visible {
+  outline: 2px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.site-footer__copy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--footer-text);
+}
+
+/* ---- Desktop: spread nav and copyright into a single row -------------- */
+@media (min-width: 768px) {
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
