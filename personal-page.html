@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A personal landing page built with vanilla HTML, CSS, and JavaScript." />
+  <title>Jane Doe &mdash; Personal Page</title>
+
+  <link rel="stylesheet" href="css/personal-page.css" />
+  <script src="js/personal-page.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header__inner">
+      <h1 class="page-header__name">Jane Doe</h1>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark and light theme">
+        <span class="theme-toggle__label" id="theme-toggle-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="bio" aria-label="About">
+      <h2 class="bio__heading">About</h2>
+      <p class="bio__text">
+        Hi, I'm Jane &mdash; a developer who enjoys building clean, fast,
+        no-framework web pages. This personal page is a placeholder; edit the
+        markup to make it your own.
+      </p>
+    </section>
+
+    <section class="links" aria-label="Links">
+      <h2 class="links__heading">Links</h2>
+      <ul class="links__list">
+        <li><a href="https://github.com/jane-doe" class="links__item">GitHub</a></li>
+        <li><a href="mailto:jane@example.com" class="links__item">Email</a></li>
+        <li><a href="https://jane-doe.example.com" class="links__item">Blog</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p class="page-footer__copy">
+      &copy; <span id="year">2026</span> Jane Doe. All rights reserved.
+    </p>
+  </footer>
+</body>
+</html>
